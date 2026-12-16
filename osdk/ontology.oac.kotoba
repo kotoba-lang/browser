@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for kotoba-lang/browser
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology kotoba.lang.kotobabrowserontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
+  (:authority "kotoba-lang/browser")
+  (:iri-base "https://itonami.cloud/ns/kotoba-browser-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kotoba-browser-ontology/NavigationRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-browser-ontology/entityId)
+    (:required [:kotoba-browser-ontology/entityId :kotoba-browser-ontology/targetUrl :kotoba-browser-ontology/originDomain :kotoba-browser-ontology/isHttps :kotoba-browser-ontology/requestedAt :kotoba-browser-ontology/compatLevel])
+    (:invariant "A fetch must not proceed unless the requesting origin has declared the required permission in the active manifest.")
+    (:meaning "Enforces permission boundaries on network requests before document loading begins."))
+
+  (class :kotoba-browser-ontology/VirtualDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-browser-ontology/entityId)
+    (:required [:kotoba-browser-ontology/entityId :kotoba-browser-ontology/sourceUrl :kotoba-browser-ontology/domNodeCount :kotoba-browser-ontology/renderReady :kotoba-browser-ontology/lastCommitAt :kotoba-browser-ontology/scriptExecutionCount])
+    (:invariant "Every DOM mutation must be committed atomically; partial commits are forbidden to maintain tree consistency.")
+    (:meaning "Maps parsed HTML-like content into the kotoba:dom retained tree for layout and GPU rendering."))
+
+  (class :kotoba-browser-ontology/BrowserSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-browser-ontology/entityId)
+    (:required [:kotoba-browser-ontology/entityId :kotoba-browser-ontology/profileId :kotoba-browser-ontology/isActive :kotoba-browser-ontology/crashCount :kotoba-browser-ontology/openedAt :kotoba-browser-ontology/lastHeartbeatAt])
+    (:invariant "No actor frame may directly access another frame's memory or event queue without explicit wire messaging.")
+    (:meaning "Ensures kotoba-clj/WASM guest scripts execute in isolated actor frames with explicit host ABIs."))
+
+  (class :kotoba-browser-ontology/ConformanceManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-browser-ontology/entityId)
+    (:required [:kotoba-browser-ontology/entityId :kotoba-browser-ontology/manifestType :kotoba-browser-ontology/specVersion :kotoba-browser-ontology/passRate :kotoba-browser-ontology/testCaseCount :kotoba-browser-ontology/lastRunAt])
+    (:invariant "Any compatibility feature outside the declared manifest scope must be rejected with a typed error.")
+    (:meaning "Defines the bounded, measured scope of Web and Chrome-extension compatibility per ADR 0003."))
+
+  (class :kotoba-browser-ontology/ActorFrame
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-browser-ontology/entityId)
+    (:required [:kotoba-browser-ontology/entityId :kotoba-browser-ontology/frameType :kotoba-browser-ontology/isolated :kotoba-browser-ontology/messageQueueDepth :kotoba-browser-ontology/spawnedAt :kotoba-browser-ontology/wasmModuleHash])
+    (:invariant "A session must survive at least one browser restart without loss of persisted state.")
+    (:meaning "Manages the lifecycle and persistence of browser sessions through the local session store."))
+
+  (class :kotoba-browser-ontology/BrowserProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-browser-ontology/entityId)
+    (:required [:kotoba-browser-ontology/entityId :kotoba-browser-ontology/profileName :kotoba-browser-ontology/accountLinked :kotoba-browser-ontology/extensionCount :kotoba-browser-ontology/maturityScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A kotoba-native browser profile defining account state, origin rules, and Chrome-extension compatibility scope."))
+
+  (relation :kotoba-browser-ontology/navigationRequestTargetsDocument
+    (:from :kotoba-browser-ontology/NavigationRequest)
+    (:to :kotoba-browser-ontology/VirtualDocument)
+    (:foreign-key :kotoba-browser-ontology/entityId))
+
+  (relation :kotoba-browser-ontology/virtualDocumentBelongsToSession
+    (:from :kotoba-browser-ontology/VirtualDocument)
+    (:to :kotoba-browser-ontology/BrowserSession)
+    (:foreign-key :kotoba-browser-ontology/entityId))
+
+  (relation :kotoba-browser-ontology/browserSessionHostsActorFrame
+    (:from :kotoba-browser-ontology/BrowserSession)
+    (:to :kotoba-browser-ontology/ActorFrame)
+    (:foreign-key :kotoba-browser-ontology/entityId))
+
+  (relation :kotoba-browser-ontology/conformanceManifestValidatesProfile
+    (:from :kotoba-browser-ontology/ConformanceManifest)
+    (:to :kotoba-browser-ontology/BrowserProfile)
+    (:foreign-key :kotoba-browser-ontology/entityId))
+
+  (relation :kotoba-browser-ontology/browserProfileDefinesSession
+    (:from :kotoba-browser-ontology/BrowserProfile)
+    (:to :kotoba-browser-ontology/BrowserSession)
+    (:foreign-key :kotoba-browser-ontology/entityId))
+
+  (cross-relation :kotoba-browser-ontology/kotobaBrowserOntologyToRepositoryAnchor
+    (:from :kotoba-browser-ontology/NavigationRequest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kotoba-browser-ontology/repositoryAnchorId))
+
+  (cross-relation :kotoba-browser-ontology/kotobaBrowserOntologyToCanonicalParent
+    (:from :kotoba-browser-ontology/NavigationRequest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kotoba-browser-ontology/canonicalTargetId))
+
+  (action :kotoba-browser-ontology/initiate-navigation
+    (:target :kotoba-browser-ontology/NavigationRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new capability-gated navigation request targeting a URL, applying compatibility rules and origin checks."))
+
+  (action :kotoba-browser-ontology/commit-dom-tree
+    (:target :kotoba-browser-ontology/VirtualDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commits pending DOM mutations to the kotoba:dom virtual document and triggers layout/draw ops for GPU submission."))
+
+  (action :kotoba-browser-ontology/spawn-actor-frame
+    (:target :kotoba-browser-ontology/ActorFrame)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Spawns a new kotoba-native actor frame (HTML, native, or worker) within the browser event loop."))
+
+  (action :kotoba-browser-ontology/run-conformance-suite
+    (:target :kotoba-browser-ontology/ConformanceManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the full set of test cases defined in a conformance manifest and updates the pass rate."))
+
+  (action :kotoba-browser-ontology/persist-session-state
+    (:target :kotoba-browser-ontology/BrowserSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Writes the current session state to the local session store for durability across browser restarts."))
+
+)

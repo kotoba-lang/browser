@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for kotoba-lang/browser
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology kotoba.lang.kotobabrowserontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "kotoba-lang/browser")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1463)
+    (:md/sha256 "91cb2caeb54ec7f34f4d259f5538bdf909846738d0fc27cc11b82021fef658c2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 52542)
+    (:md/sha256 "4e1da53f705260520f09fe7f200de5e9773b0442a17c06a004418e9829086bc8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "conformance/webext/v1/README.md")
+    (:md/role :readme)
+    (:md/bytes 9368)
+    (:md/sha256 "45356b9e3cbd5d8e03fe29cd7f9c036535d4ce61d2b013e659101a035017aa8e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0001-kotoba-only-browser.md")
+    (:md/role :adr)
+    (:md/bytes 89081)
+    (:md/sha256 "87759505d5dc0ce183a72090a97dfe12164cb16ed4bead218c8c843697b8d5f3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/adr/0002-browser-desktop-backend.md")
+    (:md/role :adr)
+    (:md/bytes 1768)
+    (:md/sha256 "6aa83e92ea54c61838cca5567a03ba8b799629c629e7693d3b68323b4407a7a0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/adr/0003-brave-class-web-compatible-browser.md")
+    (:md/role :adr)
+    (:md/bytes 13699)
+    (:md/sha256 "1504652ab985b8bb672098f91660c013e68083289c5d3e38ae68fc1596b5427a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/native-text-edit.md")
+    (:md/role :doc)
+    (:md/bytes 1587)
+    (:md/sha256 "7248c48b7a7537f12d1612327699e94b7504ff762a76a9263a0e61665c437d8a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1187)
+    (:md/sha256 "e519c099375b77d78fc565826ac382ec8e2636487e86f7c60782e5cf8b460317"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "hermes/profiles/browser-maturity/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 5597)
+    (:md/sha256 "c3def028c7b3178e63a75212ded38922f943f04d43c61b37e87418d80bf3c17b"))
+
+)
