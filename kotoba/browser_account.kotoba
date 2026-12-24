@@ -40,18 +40,18 @@
                 i d trust (verified?-of-trust trust))))
 
 (defn id-of [a [:ref :browser.account/account]] :string
-  (record-get a :id))
+  (:id a))
 
 (defn display-name-of [a [:ref :browser.account/account]] :string
-  (record-get a :display-name))
+  (:display-name a))
 
 (defn trust-of [a [:ref :browser.account/account]] :keyword
-  (record-get a :trust))
+  (:trust a))
 
 (defn verified? [a [:ref :browser.account/account]] :bool
   ;; The host's `(contains? #{:verified :trusted} (:account/trust account))`,
   ;; read off the precomputed verdict (same decision as re-deriving here).
-  (record-get a :verified))
+  (:verified a))
 
 (defn main []
   ;; Self-check over the verdict table: :verified and :trusted grant (1 each),

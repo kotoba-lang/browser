@@ -471,6 +471,18 @@ jobs:
       - name: Execute shared storage model on x86
         if: matrix.target == 'x86_64'
         run: python3 "$PWD/scripts/check-shared-native.py" --compiler "$PWD/_native/amu/bin/amu" --target x86_64 --runner "$RUNNER_TEMP/project-native/runner.elf" --browser "$PWD" --dom "$PWD/_shared/domowner/lib/kotoba.domGpu" --text "$PWD/_shared/kotoba/lib/kotoba.text" --case storage --output "$RUNNER_TEMP/storage-native"
+      - name: Execute shared account model on ARM
+        if: matrix.target == 'arm64'
+        run: python3 "$PWD/scripts/check-shared-native.py" --compiler "$PWD/_native/amu/seed/bootstrap/aarch64-linux-static-root.elf" --target arm64 --runner-source "$PWD/_native/amu/seed/x86_64-kx64-runner.kotoba" --browser "$PWD" --dom "$PWD/_shared/domowner/lib/kotoba.domGpu" --text "$PWD/_shared/kotoba/lib/kotoba.text" --case account --output "$RUNNER_TEMP/account-native"
+      - name: Execute shared account model on x86
+        if: matrix.target == 'x86_64'
+        run: python3 "$PWD/scripts/check-shared-native.py" --compiler "$PWD/_native/amu/bin/amu" --target x86_64 --runner "$RUNNER_TEMP/project-native/runner.elf" --browser "$PWD" --dom "$PWD/_shared/domowner/lib/kotoba.domGpu" --text "$PWD/_shared/kotoba/lib/kotoba.text" --case account --output "$RUNNER_TEMP/account-native"
+      - name: Execute shared profile model on ARM
+        if: matrix.target == 'arm64'
+        run: python3 "$PWD/scripts/check-shared-native.py" --compiler "$PWD/_native/amu/seed/bootstrap/aarch64-linux-static-root.elf" --target arm64 --runner-source "$PWD/_native/amu/seed/x86_64-kx64-runner.kotoba" --browser "$PWD" --dom "$PWD/_shared/domowner/lib/kotoba.domGpu" --text "$PWD/_shared/kotoba/lib/kotoba.text" --case profile --output "$RUNNER_TEMP/profile-native"
+      - name: Execute shared profile model on x86
+        if: matrix.target == 'x86_64'
+        run: python3 "$PWD/scripts/check-shared-native.py" --compiler "$PWD/_native/amu/bin/amu" --target x86_64 --runner "$RUNNER_TEMP/project-native/runner.elf" --browser "$PWD" --dom "$PWD/_shared/domowner/lib/kotoba.domGpu" --text "$PWD/_shared/kotoba/lib/kotoba.text" --case profile --output "$RUNNER_TEMP/profile-native"
       - name: Execute local session on ARM
         if: matrix.target == 'arm64'
         run: python3 "$PWD/scripts/check-shared-native.py" --compiler "$PWD/_native/amu/seed/bootstrap/aarch64-linux-static-root.elf" --target arm64 --runner-source "$PWD/_native/amu/seed/x86_64-kx64-runner.kotoba" --browser "$PWD" --dom "$PWD/_shared/domowner/lib/kotoba.domGpu" --text "$PWD/_shared/kotoba/lib/kotoba.text" --case local-session --output "$RUNNER_TEMP/session-native"
@@ -579,9 +591,17 @@ jobs:
             ${{ runner.temp }}/origin-native/*.stdout
             ${{ runner.temp }}/origin-native/*.stderr
             ${{ runner.temp }}/storage-native/*.json
+            ${{ runner.temp }}/account-native/*.json
+            ${{ runner.temp }}/profile-native/*.json
             ${{ runner.temp }}/storage-native/*.ksl
+            ${{ runner.temp }}/account-native/*.ksl
+            ${{ runner.temp }}/profile-native/*.ksl
             ${{ runner.temp }}/storage-native/*.stdout
+            ${{ runner.temp }}/account-native/*.stdout
+            ${{ runner.temp }}/profile-native/*.stdout
             ${{ runner.temp }}/storage-native/*.stderr
+            ${{ runner.temp }}/account-native/*.stderr
+            ${{ runner.temp }}/profile-native/*.stderr
             ${{ runner.temp }}/session-native/*.json
             ${{ runner.temp }}/session-native/*.ksl
             ${{ runner.temp }}/session-native/*.stdout

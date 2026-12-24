@@ -1,0 +1,19 @@
+(ns browser.native-account-test
+  (:require [browser-account :as account])
+  (:export [main]))
+
+;; Reads every field back through the exported accessors, as the host does.
+(defn main [] :i64
+  (let [verified (account/account "u1" "Aiko" :verified)
+        trusted (account/account "u2" "" :trusted)
+        local (account/account "" "" :local)]
+    (cond (not (account/verified? verified)) 1
+          (not (account/verified? trusted)) 2
+          (account/verified? local) 3
+          (account/verified? (account/account "u3" "Mio" :blocked)) 4
+          (not (string=? (account/id-of verified) "u1")) 5
+          (not (string=? (account/display-name-of verified) "Aiko")) 6
+          (not (string=? (account/id-of local) "local")) 7
+          (not (string=? (account/display-name-of trusted) "Local User")) 8
+          (not (= (account/trust-of trusted) :trusted)) 9
+          :else 0)))
