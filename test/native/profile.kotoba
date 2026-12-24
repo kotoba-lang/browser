@@ -1,0 +1,20 @@
+(ns browser.native-profile-test
+  (:require [browser-profile :as profile])
+  (:export [main]))
+
+;; The verdict table of browser.profile: absent denies, granted allows,
+;; revoked denies again, and a denial names its reason.
+(defn main [] :i64
+  (let [granted (profile/verdict "https://a.example" :net/fetch
+                                 (profile/grant "https://a.example" :net/fetch))
+        revoked (profile/verdict "https://a.example" :net/fetch
+                                 (profile/revoke "https://a.example" :net/fetch))
+        absent (profile/verdict "https://a.example" :net/fetch :absent)]
+    (cond (not (= (profile/decision granted) :allow)) 1
+          (not (= (profile/reason granted) :none)) 2
+          (not (= (profile/decision revoked) :deny)) 3
+          (not (= (profile/reason revoked) :permission/not-granted)) 4
+          (not (= (profile/decision absent) :deny)) 5
+          (profile/permission? :absent) 6
+          (not (profile/permission? :granted)) 7
+          :else 0)))

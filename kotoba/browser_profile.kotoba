@@ -54,10 +54,10 @@
     (record-new [:ref :browser.profile/verdict] :deny origin capability :permission/not-granted)))
 
 (defn decision [v [:ref :browser.profile/verdict]] :keyword
-  (record-get v :decision))
+  (:decision v))
 
 (defn reason [v [:ref :browser.profile/verdict]] :keyword
-  (record-get v :reason))
+  (:reason v))
 
 (defn main []
   ;; Self-check over the verdict table:

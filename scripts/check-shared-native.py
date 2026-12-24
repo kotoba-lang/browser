@@ -60,6 +60,8 @@ def main(a):
                                    ('chrome', a.browser, 'chrome.kotoba'),
                                    ('origin', a.browser, 'origin.kotoba'),
                                    ('storage', a.browser, 'storage.kotoba'),
+                                   ('account', a.browser, 'account.kotoba'),
+                                   ('profile', a.browser, 'profile.kotoba'),
                                    ('local-session', a.browser, 'local_session.kotoba'),
                                    ('local-snapshot', a.browser, 'local_snapshot.kotoba'),
                                    ('local-view', a.browser, 'local_view.kotoba'),
@@ -196,7 +198,7 @@ def main(a):
         cases.append(case_result)
         (out / 'shared-native.json').write_text(json.dumps(dict(status='PASS_SHARED_COMPONENTS_NATIVE',
             target=a.target, host=[platform.system(), machine, platform.release()], compiler=pin(compiler),
-            cases=cases, complete=len(cases) == 16, emulation=False, kernelDesktopQualified=False,
+            cases=cases, complete=len(cases) == 18, emulation=False, kernelDesktopQualified=False,
             cssomQualified=False, itonamiDappsQualified=False, restorationQualified=False), indent=2) + '\n')
     print('PASS_SHARED_COMPONENTS_NATIVE', a.target, len(cases), flush=True)
 
@@ -212,7 +214,7 @@ if __name__ == '__main__':
     p.add_argument('--text', type=Path, required=True)
     p.add_argument('--html', type=Path, help='pinned kotoba.htmldom owner for HTML navigation')
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--case', choices=['text', 'dom', 'text-edit', 'chrome', 'origin', 'storage', 'local-session', 'local-snapshot', 'local-snapshot-codec', 'local-snapshot-loop', 'local-snapshot-codec-limit', 'local-snapshot-codec-boundary', 'local-snapshot-wire', 'local-snapshot-read', 'local-view', 'local-text-view', 'local-multitab-text', 'local-dom-replay', 'local-dom-commit', 'local-controller', 'local-dom-events', 'local-dom-wire', 'local-loop', 'local-loop-input', 'local-native-actor', 'local-html-navigation', 'local-html-loop', 'local-html-frame', 'local-html-actor'])
+    p.add_argument('--case', choices=['text', 'dom', 'text-edit', 'chrome', 'origin', 'storage', 'account', 'profile', 'local-session', 'local-snapshot', 'local-snapshot-codec', 'local-snapshot-loop', 'local-snapshot-codec-limit', 'local-snapshot-codec-boundary', 'local-snapshot-wire', 'local-snapshot-read', 'local-view', 'local-text-view', 'local-multitab-text', 'local-dom-replay', 'local-dom-commit', 'local-controller', 'local-dom-events', 'local-dom-wire', 'local-loop', 'local-loop-input', 'local-native-actor', 'local-html-navigation', 'local-html-loop', 'local-html-frame', 'local-html-actor'])
     p.add_argument('--event-wire', type=Path, help='Chrome-emitted event for local-loop-input')
     a = p.parse_args()
     assert a.runner_source if a.target == 'arm64' else a.runner
